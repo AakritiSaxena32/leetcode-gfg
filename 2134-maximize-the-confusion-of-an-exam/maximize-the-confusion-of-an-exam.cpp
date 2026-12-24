@@ -1,16 +1,18 @@
 class Solution {
 public:
-    int maxConsecutiveAnswers(string answerKey, int k) 
+    int maxConsecutiveAnswers(string nums, int k) 
     {
-        int n = answerKey.size();
+        int n = nums.size();
         int i = 0, j = 0, result = 0;
-        unordered_map<char, int> mpp;
-        while(j<n)
+        int cntT = 0, cntF = 0;
+        while(j < n)
         {
-            mpp[answerKey[j]]++;
-            while(min(mpp['T'], mpp['F']) > k)
+            if(nums[j] == 'T') cntT++;
+            else cntF++;
+            while(min(cntT, cntF) > k)
             {
-                mpp[answerKey[i]]--;
+                if(nums[i] == 'T') cntT--;
+                else cntF--;
                 i++;
             }
             result = max(result, j-i+1);
